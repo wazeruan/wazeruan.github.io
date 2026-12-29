@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTagCounts } from '../../utils/posts';
+
+const posts = await getPublishedPosts();
+const tags = getTagCounts(posts);
+---
+
+<BaseLayout title="Tags" description="Browse technical posts by topic.">
+  <section class="intro" style="margin-bottom: 2rem;">
+    <h1>Tags</h1>
+    <p>Browse posts by topic.</p>
+  </section>
+
+  {tags.length === 0 ? (
+    <p style="color: var(--text-secondary);">No tags yet.</p>
+  ) : (
+    <div class="tag-list" style="gap: 0.65rem;">
+      {tags.map(({ tag, slug, count }) => (
+        <a href={`/tags/${slug}`} class="tag" style="font-size: 0.9rem; padding: 0.3rem 0.85rem;">
+          {tag} <span style="opacity: 0.65;">({count})</span>
+        </a>
+      ))}
+    </div>
+  )}
+</BaseLayout>

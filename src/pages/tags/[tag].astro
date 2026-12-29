@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostItem from '../../components/PostItem.astro';
+import { getPublishedPosts, getTagCounts, slugifyTag, type PostEntry } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  const tags = getTagCounts(posts);
+
+  return tags.map(({ tag, slug }) => ({
+    params: { tag: slug },
+    props: {
+      tagName: tag,
+      posts: posts.filter((p) => p.data.tags.some((t) => slugifyTag(t) === slug)),
+    },
+  }));
+}
+
+interface Props {
+  tagName: string;
+  posts: PostEntry[];
+}
+
+const { tagName, posts } = Astro.props;
+---
+
+<BaseLayout title={`Tag: ${tagName}`} description={`Posts tagged with ${tagName}.`}>
+  <section class="intro" style="margin-bottom: 2rem;">
+    <p style="margin-bottom: 0.45rem; font-size: 0.85rem;">
+      <a href="/tags">&larr; All tags</a>
+    </p>
+    <h1>{tagName}</h1>
+    <p>
+      {posts.length} {posts.length === 1 ? 'post' : 'posts'} tagged with <code>{tagName}</code>.
+    </p>
+  </section>
+
+  <ul class="post-list">
+    {posts.map((post) => <PostItem post={post} />)}
+  </ul>
+</BaseLayout>

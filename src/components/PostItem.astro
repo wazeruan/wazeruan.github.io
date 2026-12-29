@@ -1,0 +1,30 @@
+---
+import { formatDate, slugifyTag, type PostEntry } from '../utils/posts';
+
+interface Props {
+  post: PostEntry;
+  showTags?: boolean;
+}
+
+const { post, showTags = true } = Astro.props;
+const { title, description, date, tags } = post.data;
+---
+
+<li class="post-item">
+  <div class="post-item-row">
+    <a href={`/posts/${post.id}`} class="post-item-title">{title}</a>
+    <time class="post-item-date" datetime={date.toISOString()}>
+      {formatDate(date)}
+    </time>
+  </div>
+  {description && <p class="post-item-desc">{description}</p>}
+  {showTags && tags.length > 0 && (
+    <div class="tag-list">
+      {tags.map((tag) => (
+        <a href={`/tags/${slugifyTag(tag)}`} class="tag">
+          {tag}
+        </a>
+      ))}
+    </div>
+  )}
+</li>
