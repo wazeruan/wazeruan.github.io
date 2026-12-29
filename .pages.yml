@@ -1,0 +1,65 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Blog Posts
+    type: collection
+    path: src/content/posts
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, draft]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        description: Short summary shown on the home page and in link previews.
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: updated
+        label: Updated Date
+        type: date
+        description: Optional. Leave blank unless you substantially revise the post.
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Short topic tags (e.g. ml, systems, notes).
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+        description: Keep enabled to hide this post from the live site.
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: markdown
+          media: true
+
+  - name: about
+    label: About Page
+    type: file
+    path: src/content/pages/about.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: markdown
+          media: true
